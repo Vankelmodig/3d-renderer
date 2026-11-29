@@ -10,13 +10,22 @@ void drawVertex(Vector3 p) {
     DrawCircle((int)p.x, (int)p.y, s, WHITE);
 }
 
-void drawEdge(Vector3 p, Vector3 p2) {
-    DrawLine(p.x, p.y, p2.x, p2.y, WHITE);
+void drawFace(Vector3 p, Vector3 p2, Vector3 p3) {
+    Vector2 tri1;
+    Vector2 tri2;
+    Vector2 tri3;
+    tri3.x = p.x;
+    tri3.y = p.y;
+    tri2.x = p2.x;
+    tri2.y = p2.y;
+    tri1.x = p3.x;
+    tri1.y = p3.y;
+    DrawTriangleGradient(tri1, tri2, tri3, GetColor(0x00ff26FF), GetColor(0x00fff7FF), GetColor(0x006affFF));
 }
 
 void project(Vector3 *p){
-    p->x = p->x/p->z;
-    p->y = p->y/p->z;
+    p->x = p->x/(p->z/2);
+    p->y = p->y/(p->z/2);
     p->x = (p->x + 1) / 2 * screenWidth;
     p->y = (1 - (p->y + 1) / 2) * screenHeight;
 }
@@ -52,11 +61,13 @@ int main(void) {
     InitWindow(screenWidth, screenHeight, "3D renderer");
     SetTargetFPS(60);
 
-    FILE *pFile = fopen("utah_teapot.obj", "r");
+    FILE *pFile = fopen("sphere.obj", "r");
 
     Vector3 model[10200];
+    Vector3 faces[10200];
 
     int count = 0;
+    int faceCount = 0;
 
     char line[256];
 
@@ -70,6 +81,16 @@ int main(void) {
                 count++;
             }
         }
+
+        if (line[0] == 'f' && line[1] == ' ') {
+            if (faceCount < 10200) {
+                sscanf(line + 2, "%f/%*f/%*f %f/%*f/%*f %f/%*f/%*f",
+                       &faces[faceCount].x,
+                       &faces[faceCount].y,
+                       &faces[faceCount].z);
+                faceCount++;
+            }
+        }
     }
 
     float angle = 0;
@@ -79,19 +100,19 @@ int main(void) {
     while (!WindowShouldClose()) {
         if (IsKeyDown(KEY_W)){
             for (int i = 0; i < count; i++){
-              model[i].z += 0.025;  
+              model[i].z -= 0.025;  
             }
         } else if (IsKeyDown(KEY_S)){
             for (int i = 0; i < count; i++){
-              model[i].z -= 0.025;  
+              model[i].z += 0.025;  
             }
         } else if (IsKeyDown(KEY_D)){
             for (int i = 0; i < count; i++){
-              model[i].x += 0.025;  
+              model[i].x -= 0.025;  
             }
         } else if (IsKeyDown(KEY_A)){
             for (int i = 0; i < count; i++){
-              model[i].x -= 0.025;  
+              model[i].x += 0.025;  
             }
         } else if(IsKeyDown(KEY_LEFT_SHIFT)){
             for (int i = 0; i < count; i++){
@@ -108,13 +129,13 @@ int main(void) {
         } else if (IsKeyDown(KEY_RIGHT)){
             angle += 0.030;
         } else if (IsKeyDown(KEY_COMMA)){
-            angle2 -= 0.030;
-        } else if (IsKeyDown(KEY_PERIOD)){
             angle2 += 0.030;
+        } else if (IsKeyDown(KEY_PERIOD)){
+            angle2 -= 0.030;
         } else if (IsKeyDown(KEY_UP)){
-            angle3 -= 0.030;
-        } else if (IsKeyDown(KEY_DOWN)){
             angle3 += 0.030;
+        } else if (IsKeyDown(KEY_DOWN)){
+            angle3 -= 0.030;
         }
         float centerX = 0;
         float centerZ = 0;
@@ -132,17 +153,16 @@ int main(void) {
         BeginDrawing();
         ClearBackground(BLACK);
 
-        // for (int i = 0; i < count; i += 3){
-        //     Vector2 triangleVertices[count];
-        //     triangleVertices[i].x = vertexScreenPos[i].x;
-        //     triangleVertices[i].y = vertexScreenPos[i].y;
-        //     DrawTriangleGradient(triangleVertices[i], triangleVertices[ i + 1], triangleVertices[i + 2], GREEN, YELLOW, RED);
-        // }
-
-        for (int i = 0; i < count; i++){
-            drawVertex(vertexScreenPos[i]);
+        for (int i = 0; i < faceCount; i++){
+            int vertex1 = faces[i].x - 1;
+            int vertex2 = faces[i].y - 1;
+            int vertex3 = faces[i].z - 1;
+            drawFace(vertexScreenPos[vertex1], vertexScreenPos[vertex2], vertexScreenPos[vertex3]);
         }
 
+        // for (int i = 0; i < count; i++){
+        //     drawVertex(vertexScreenPos[i]);
+        // }
         EndDrawing();
     }
 
