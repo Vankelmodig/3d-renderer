@@ -20,10 +20,7 @@ void drawFace(Vector3 p, Vector3 p2, Vector3 p3) {
     tri2.y = p2.y;
     tri1.x = p3.x;
     tri1.y = p3.y;
-    int num = (p.z * -800) + 66847743.0f;
-    int num2 = (p2.z * -800) + 66847743.0f;
-    int num3 = (p3.z * -800) + 66847743.0f;
-    DrawTriangleGradient(tri1, tri2, tri3, GetColor(num), GetColor(num2), GetColor(num3));
+    DrawTriangleGradient(tri1, tri2, tri3, RED, PINK, BLUE);
 }
 
 void project(Vector3 *p){
@@ -160,7 +157,9 @@ int main(void) {
             int vertex1 = faces[i].x - 1;
             int vertex2 = faces[i].y - 1;
             int vertex3 = faces[i].z - 1;
-            drawFace(vertexScreenPos[vertex1], vertexScreenPos[vertex2], vertexScreenPos[vertex3]);
+            if (vertexScreenPos[vertex3].z > 0){
+                drawFace(vertexScreenPos[vertex1], vertexScreenPos[vertex2], vertexScreenPos[vertex3]);
+            } 
         }
 
         // for (int i = 0; i < count; i++){
