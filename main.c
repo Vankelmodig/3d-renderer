@@ -20,7 +20,10 @@ void drawFace(Vector3 p, Vector3 p2, Vector3 p3) {
     tri2.y = p2.y;
     tri1.x = p3.x;
     tri1.y = p3.y;
-    DrawTriangleGradient(tri1, tri2, tri3, GetColor(0x00ff26FF), GetColor(0x00fff7FF), GetColor(0x006affFF));
+    int num = (p.z * -800) + 66847743.0f;
+    int num2 = (p2.z * -800) + 66847743.0f;
+    int num3 = (p3.z * -800) + 66847743.0f;
+    DrawTriangleGradient(tri1, tri2, tri3, GetColor(num), GetColor(num2), GetColor(num3));
 }
 
 void project(Vector3 *p){
@@ -61,10 +64,10 @@ int main(void) {
     InitWindow(screenWidth, screenHeight, "3D renderer");
     SetTargetFPS(60);
 
-    FILE *pFile = fopen("sphere.obj", "r");
+    FILE *pFile = fopen("monkey.obj", "r");
 
-    Vector3 model[10200];
-    Vector3 faces[10200];
+    Vector3 model[100200];
+    Vector3 faces[100200];
 
     int count = 0;
     int faceCount = 0;
@@ -73,7 +76,7 @@ int main(void) {
 
     while (fgets(line, sizeof(line), pFile)) {
         if (line[0] == 'v' && line[1] == ' ') {
-            if (count < 10200) {
+            if (count < 100200) {
                 sscanf(line + 2, "%f %f %f",
                        &model[count].x,
                        &model[count].y,
@@ -83,7 +86,7 @@ int main(void) {
         }
 
         if (line[0] == 'f' && line[1] == ' ') {
-            if (faceCount < 10200) {
+            if (faceCount < 100200) {
                 sscanf(line + 2, "%f/%*f/%*f %f/%*f/%*f %f/%*f/%*f",
                        &faces[faceCount].x,
                        &faces[faceCount].y,
