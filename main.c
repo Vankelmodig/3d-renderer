@@ -20,7 +20,9 @@ void drawFace(Vector3 p, Vector3 p2, Vector3 p3) {
     tri2.y = p2.y;
     tri1.x = p3.x;
     tri1.y = p3.y;
-    DrawTriangleGradient(tri1, tri2, tri3, RED, PINK, BLUE);
+    DrawLine(tri1.x, tri1.y, tri2.x, tri2.y, WHITE);
+    DrawLine(tri2.x, tri2.y, tri3.x, tri3.y, WHITE);
+    DrawLine(tri3.x, tri3.y, tri1.x, tri1.y, WHITE);
 }
 
 void project(Vector3 *p){
@@ -149,7 +151,7 @@ int main(void) {
             rotate_zy(&vertexScreenPos[i], angle3, centerX, centerZ);
             project(&vertexScreenPos[i]);
         }
-
+ 
         BeginDrawing();
         ClearBackground(BLACK);
 
